@@ -1,0 +1,15 @@
+{
+  "name": "beletechno-server",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Asset tooling for the Beletechno Django backend and marketing website.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --config vite.config.js",
+    "build": "vite build --config vite.config.js",
+    "preview": "vite preview --config vite.config.js"
+  },
+  "devDependencies": {
+    "vite": "^7.1.0"
+  }
+}

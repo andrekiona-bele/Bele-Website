@@ -1,0 +1,257 @@
+{% extends "website/base.html" %}
+{% load static %}
+
+{% block title %}Bele Technologies | Technology. Transformed. Simply.{% endblock %}
+
+{% block content %}<section class="hero-cinematic">
+  <div class="hero-cinematic__media">
+    <video
+      class="hero-cinematic__video"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="metadata"
+      poster="{% static 'img/website/photo-ai-innovation.jpg' %}"
+    >
+      <source src="{% static 'assets/hero-video.mp4' %}" type="video/mp4" />
+    </video>
+    <div class="hero-cinematic__overlay"></div>
+    <div class="hero-cinematic__grid"></div>
+  </div>
+
+  <div class="hero-cinematic__content">
+    <div class="hero-cinematic__copy">
+      <span class="section-kicker">Botswana's end-to-end tech partner</span>
+      <h1>
+        <span>Technology.</span>
+        <span class="hero-accent">Transformed.</span>
+        <span>Simply.</span>
+      </h1>
+      <p class="hero-cinematic__lede">
+        The only technology partner in Botswana that handles hardware, software,
+        cloud, and immersive AR/VR under one roof.
+      </p>
+      <div class="hero-actions">
+        <a class="button button-solid" href="{% url 'website-services' %}"
+          >Explore solutions</a
+        >
+        <a class="button button-ghost" href="{% url 'website-contact' %}"
+          >Talk to us</a
+        >
+      </div>
+      <div class="hero-pill-row">
+        {% for pill in hero_pills %}
+        <span>{{ pill }}</span>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="hero-cinematic__side">
+      <article class="signal-card signal-card--primary">
+        <span>Operating posture</span>
+        <strong>One stack. One partner. One accountable delivery model.</strong>
+        <p>
+          From infrastructure and cloud to software, immersive systems, and
+          support, Bele keeps the full solution aligned.
+        </p>
+      </article>
+      <article class="signal-card signal-card--secondary">
+        <span>Mission</span>
+        <p>{{ mission }}</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="metrics-band metrics-band--floating">
+  {% for stat in site_stats %}
+  <div>
+    <strong>{{ stat.value }}</strong>
+    <span>{{ stat.label }}</span>
+  </div>
+  {% endfor %}
+</section>
+
+<section class="manifesto-strip site-shell">
+  <div class="manifesto-strip__copy">
+    <span class="section-kicker">About Bele</span>
+    <h2>
+      We believe technology should do more than solve problems. It should create
+      opportunities.
+    </h2>
+    <a class="text-link-arrow" href="{% url 'website-about' %}"
+      >More about Bele &rarr;</a
+    >
+  </div>
+
+  <figure class="hero-cinematic__feature">
+    <img
+      src="{% static 'img/website/photo-ai-innovation.jpg' %}"
+      alt="AI innovation and advanced technology at Bele Technologies"
+    />
+  </figure>
+
+  <div class="manifesto-strip__text">
+    {% for paragraph in about_copy %}
+    <p>{{ paragraph }}</p>
+    {% endfor %}
+  </div>
+</section>
+
+<section id="services" class="section-grid section-grid--services">
+  <div class="section-copy-row">
+    <div class="section-copy section-copy-wide">
+      <span class="section-kicker">Services</span>
+      <h2>
+        Technology capability designed as one coordinated delivery system.
+      </h2>
+    </div>
+    <a class="text-link-arrow" href="{% url 'website-services' %}"
+      >View all services &rarr;</a
+    >
+  </div>
+  <div class="service-grid">
+    {% for solution in solutions %}
+    <a href="{% url 'website-services' %}" class="service-card">
+      <div class="service-card__top">
+        <span>{{ forloop.counter|stringformat:"02d" }}</span>
+      </div>
+      <h3>{{ solution.name }}</h3>
+      <p>{{ solution.summary }}</p>
+      <div class="tag-row">
+        {% for tag in solution.tags %}
+        <span>{{ tag }}</span>
+        {% endfor %}
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section id="sectors" class="sectors-teaser">
+  <div class="section-copy-row">
+    <div class="section-copy section-copy-wide">
+      <span class="section-kicker">Sectors</span>
+      <h2>
+        Designed for the industries and institutions that cannot afford fragile
+        systems.
+      </h2>
+      <p>
+        From banking to agriculture, nine sectors run on Bele-built
+        infrastructure.
+      </p>
+    </div>
+    <a class="text-link-arrow" href="{% url 'website-sectors' %}"
+      >View all sectors &rarr;</a
+    >
+  </div>
+  <div class="sectors-teaser__chips">
+    {% for industry in industries %}
+    <a href="{% url 'website-sectors' %}">{{ industry.name }}</a>
+    {% endfor %}
+  </div>
+</section>
+
+<section id="products" class="section-grid products-band">
+  <div class="section-copy-row">
+    <div class="section-copy section-copy-wide">
+      <span class="section-kicker">Products</span>
+      <h2>
+        Platforms and digital systems Bele can deploy, operate, and evolve with
+        clients.
+      </h2>
+    </div>
+    <a class="text-link-arrow" href="{% url 'website-products' %}"
+      >View all products &rarr;</a
+    >
+  </div>
+  <div class="product-grid">
+    {% for product in products %}
+    <a href="{% url 'website-products' %}" class="product-card">
+      <strong>{{ product.name }}</strong>
+      <p>{{ product.summary }}</p>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section id="pricing" class="cta-band cta-band--split home-cta home-cta--pricing">
+  <div class="cta-band__inner home-cta__inner">
+    <div class="home-cta__copy">
+      <span class="section-kicker">Pricing</span>
+      <h2>
+        Clear packages for websites, digital platforms, and scalable delivery.
+      </h2>
+      <p>
+        Start with a focused launch, then scale into managed hosting,
+        integrations, support, and broader enterprise delivery.
+      </p>
+      <div class="home-cta__pills" aria-label="Pricing entry points">
+        <span>Website launches</span>
+        <span>Platform retainers</span>
+        <span>Enterprise rollout planning</span>
+      </div>
+    </div>
+    <aside class="home-cta__panel home-cta__panel--pricing">
+      <span class="home-cta__label">How we scope</span>
+      <strong>Start focused. Scale deliberately.</strong>
+      <p>
+        Choose a proposal-aligned starting point, then expand with cloud,
+        automation, support, and continuous delivery when the business is ready.
+      </p>
+      <a class="button button-solid" href="{% url 'website-pricing' %}"
+        >See pricing</a
+      >
+    </aside>
+  </div>
+</section>
+
+<section id="contact" class="cta-band cta-band--final home-cta home-cta--contact">
+  <div class="cta-band__inner home-cta__inner">
+    <div class="home-cta__copy">
+      <span class="section-kicker">Contact</span>
+      <h2>
+        Tell us what needs to change and we will show you how we would approach
+        it.
+      </h2>
+      <p>
+        Whether you need a website, managed cloud, a custom software platform,
+        immersive AR/VR work, or a broader transformation partner, this is where
+        the conversation starts.
+      </p>
+    </div>
+    <div class="home-cta__contact-grid">
+      <aside class="home-cta__panel home-cta__panel--contact">
+        <span class="home-cta__label">Best starting points</span>
+        <strong>New builds, upgrades, managed support, and transformation roadmaps.</strong>
+        <ul class="home-cta__list">
+          <li>Website redesigns and launches</li>
+          <li>Cloud, hosting, and infrastructure planning</li>
+          <li>Software platforms and immersive AR/VR delivery</li>
+        </ul>
+      </aside>
+      <div class="home-cta__action-card">
+        <span class="home-cta__label">Next step</span>
+        <p>
+          Book a consultation for a working session, or send a written brief if
+          you already know the scope.
+        </p>
+        <div class="cta-band__actions home-cta__actions">
+          <a
+            class="button button-solid"
+            href="{% url 'website-contact' %}#consultation"
+            >Book a consultation</a
+          >
+          <a
+            class="button button-ghost button-ghost-light"
+            href="{% url 'website-contact' %}"
+            >Send an enquiry</a
+          >
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+

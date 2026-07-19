@@ -1,0 +1,23 @@
+{
+  "src/static/css/website.css": {
+    "file": "assets/website-CWZMPMhb.css",
+    "src": "src/static/css/website.css",
+    "isEntry": true,
+    "name": "website",
+    "names": [
+      "website.css"
+    ]
+  },
+  "src/static/js/theme_toggle.js": {
+    "file": "assets/theme_toggle-CrkbbkIv.js",
+    "name": "theme_toggle",
+    "src": "src/static/js/theme_toggle.js",
+    "isEntry": true
+  },
+  "src/static/js/website_nav.js": {
+    "file": "assets/website_nav-L5ym3dK3.js",
+    "name": "website_nav",
+    "src": "src/static/js/website_nav.js",
+    "isEntry": true
+  }
+}

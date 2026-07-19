@@ -1,0 +1,53 @@
+{% extends "website/base.html" %}
+
+{% block title %}Services | Bele Technologies{% endblock %}
+
+{% block content %}
+{% include "website/partials/page_hero.html" with kicker="Services" title="Capability areas built to work together, not as disconnected vendor pieces." lede="Bele integrates infrastructure, platforms, intelligence, and long-term support into one coherent technology operating model, delivered by a single accountable partner." %}
+
+<section class="section-grid section-grid--services">
+  <div class="service-grid">
+    {% for solution in solutions %}
+      <article class="service-card">
+        <div class="service-card__top">
+          <span>{{ forloop.counter|stringformat:"02d" }}</span>
+          <h3>{{ solution.name }}</h3>
+        </div>
+        <p>{{ solution.summary }}</p>
+        <div class="tag-row">
+          {% for tag in solution.tags %}
+            <span>{{ tag }}</span>
+          {% endfor %}
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section-grid process-band">
+  <div class="section-copy">
+    <span class="section-kicker">How it works</span>
+    <h2>We carry the work from operational diagnosis through deployment and improvement.</h2>
+  </div>
+  <div class="process-grid">
+    {% for step in delivery_steps %}
+      <article>
+        <span>0{{ forloop.counter }}</span>
+        <h3>{{ step.title }}</h3>
+        <p>{{ step.description }}</p>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="cta-band__inner">
+    <div>
+      <span class="section-kicker">Talk to Bele</span>
+      <h2>Not sure which capability area fits your problem?</h2>
+      <p>Tell us what needs to change and we will map it to the right mix of infrastructure, software, and support.</p>
+    </div>
+    <a class="button button-solid" href="{% url 'website-contact' %}">Book a consultation</a>
+  </div>
+</section>
+{% endblock %}

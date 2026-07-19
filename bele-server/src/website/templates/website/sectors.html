@@ -1,0 +1,29 @@
+{% extends "website/base.html" %}
+
+{% block title %}Sectors | Bele Technologies{% endblock %}
+
+{% block content %}
+{% include "website/partials/page_hero.html" with kicker="Sectors" title="Designed for the industries and institutions that cannot afford fragile systems." lede="From banking to agriculture, every sector we serve gets the same standard: secure, dependable technology built around the way the operation actually runs." %}
+
+<section class="section-grid sectors-band">
+  <div class="sector-grid">
+    {% for industry in industries %}
+      <article class="sector-card">
+        <h3>{{ industry.name }}</h3>
+        <p>{{ industry.summary }}</p>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="cta-band__inner">
+    <div>
+      <span class="section-kicker">Don't see your sector</span>
+      <h2>We build for operating realities, not just industry labels.</h2>
+      <p>If your sector isn't listed, tell us about your environment and we'll show you how our capability areas apply.</p>
+    </div>
+    <a class="button button-solid" href="{% url 'website-contact' %}">Talk to us</a>
+  </div>
+</section>
+{% endblock %}

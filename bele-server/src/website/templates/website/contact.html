@@ -1,0 +1,47 @@
+{% extends "website/base.html" %}
+
+{% block title %}Contact | Bele Technologies{% endblock %}
+
+{% block content %}
+{% include "website/partials/page_hero.html" with kicker="Contact" title="Tell us what needs to change and we will show you how we would approach it." lede="Whether you need a website, managed cloud, a custom software platform, immersive AR/VR work, or a broader transformation partner, this is the point where the conversation starts." %}
+
+<section class="contact-band contact-band--full">
+  <div class="contact-info-row">
+    <div class="contact-info-card">
+      <span class="section-kicker">Email</span>
+      <a href="mailto:hello@beletechno.com">hello@beletechno.com</a>
+    </div>
+    <div class="contact-info-card">
+      <span class="section-kicker">Location</span>
+      <p>Gaborone, Botswana</p>
+    </div>
+    <div class="contact-info-card">
+      <span class="section-kicker">Response time</span>
+      <p>We follow up within one business day.</p>
+    </div>
+  </div>
+  <div class="contact-grid">
+    <form method="post" id="consultation" class="form-card form-card--light">
+      {% csrf_token %}
+      <input type="hidden" name="form_kind" value="consult">
+      <h3>Book a consultation</h3>
+      {{ consultation_form.full_name.label_tag }}{{ consultation_form.full_name }}
+      {{ consultation_form.email.label_tag }}{{ consultation_form.email }}
+      {{ consultation_form.organization.label_tag }}{{ consultation_form.organization }}
+      {{ consultation_form.focus_area.label_tag }}{{ consultation_form.focus_area }}
+      {{ consultation_form.brief.label_tag }}{{ consultation_form.brief }}
+      <button class="button button-solid" type="submit">Request consultation</button>
+    </form>
+    <form method="post" class="form-card form-card--dark">
+      {% csrf_token %}
+      <input type="hidden" name="form_kind" value="contact">
+      <h3>Send an enquiry</h3>
+      {{ contact_form.full_name.label_tag }}{{ contact_form.full_name }}
+      {{ contact_form.email.label_tag }}{{ contact_form.email }}
+      {{ contact_form.company.label_tag }}{{ contact_form.company }}
+      {{ contact_form.message.label_tag }}{{ contact_form.message }}
+      <button class="button button-ghost button-ghost-light" type="submit">Send message</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,67 @@
+{% extends "website/base.html" %}
+
+{% block title %}Pricing | Bele Technologies{% endblock %}
+
+{% block content %}
+{% include "website/partials/page_hero.html" with kicker="Pricing" title="Proposal-aligned website, hosting, and commerce packages with room to scale." lede="Transparent starting points for web and commerce projects. Larger platform, cloud, and managed service engagements are scoped individually — book a consultation for those." %}
+
+<section class="pricing-shell">
+  <div class="pricing-grid">
+    {% for package in web_packages %}
+      <article class="pricing-card{% if package.name == 'Professional' %} pricing-card--featured{% endif %}">
+        <span class="pricing-card__eyebrow">{{ package.timeline }}</span>
+        <h3>{{ package.name }}</h3>
+        <strong>{{ package.development }}</strong>
+        <p>{{ package.summary }}</p>
+        <ul>
+          <li>Managed hosting: {{ package.hosting_annual }}</li>
+          <li>Monthly option: {{ package.hosting_monthly }}</li>
+          {% for feature in package.features %}
+            <li>{{ feature }}</li>
+          {% endfor %}
+        </ul>
+      </article>
+    {% endfor %}
+  </div>
+  <div class="hosting-band">
+    <div class="hosting-band__copy">
+      <span class="section-kicker">Managed hosting includes</span>
+      <h3>Every package carries the operational basics serious businesses expect.</h3>
+    </div>
+    <div class="hosting-band__list">
+      {% for feature in hosting_features %}
+        <span>{{ feature }}</span>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="section-copy section-copy-wide pricing-shell__intro">
+    <span class="section-kicker">Commerce</span>
+    <h2>E-commerce builds, scoped by scale.</h2>
+  </div>
+  <div class="pricing-grid pricing-grid--commerce">
+    {% for package in ecommerce_packages %}
+      <article class="pricing-card pricing-card--commerce">
+        <span class="pricing-card__eyebrow">{{ package.timeline }}</span>
+        <h3>{{ package.name }}</h3>
+        <strong>{{ package.price }}</strong>
+        <ul>
+          {% for feature in package.features %}
+            <li>{{ feature }}</li>
+          {% endfor %}
+        </ul>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="cta-band__inner">
+    <div>
+      <span class="section-kicker">Bigger scope</span>
+      <h2>Cloud, custom software, and managed services are quoted individually.</h2>
+      <p>Every organisation's infrastructure and platform needs are different. Book a consultation and we'll come back with a proposal built around your environment.</p>
+    </div>
+    <a class="button button-solid" href="{% url 'website-contact' %}">Book a consultation</a>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Bele Account{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/website.css' %}">
+  <link rel="stylesheet" href="{% static 'css/auth.css' %}">
+</head>
+<body class="auth-body">
+  <div class="auth-shell">
+    <aside class="auth-brand-panel">
+      <a class="auth-brand-lockup" href="/">
+        <img src="{% static 'img/website/bele-logo-landscape.png' %}" alt="Bele Technologies">
+      </a>
+      <span class="section-kicker">Secure Access</span>
+      <h1>Operate with one accountable technology partner.</h1>
+      <p>Access Bele platforms, services, and customer workflows through a controlled account experience designed for clarity and trust.</p>
+      {% block auth_back %}{% endblock %}
+    </aside>
+    <main class="auth-card">
+      {% if messages %}
+        <div class="flash-stack flash-stack--auth">
+          {% for message in messages %}
+            <div class="flash flash-{{ message.tags|default:'info' }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+  <script src="{% static 'js/auth.js' %}" defer></script>
+  {% block extra_scripts %}{% endblock %}
+</body>
+</html>

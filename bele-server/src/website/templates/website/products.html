@@ -1,0 +1,29 @@
+{% extends "website/base.html" %}
+
+{% block title %}Products | Bele Technologies{% endblock %}
+
+{% block content %}
+{% include "website/partials/page_hero.html" with kicker="Products" title="Platforms and digital products built for the markets we understand best." lede="Beyond bespoke delivery, Bele operates a set of flagship products that clients can adopt directly or extend for their own operations." %}
+
+<section class="section-grid products-band">
+  <div class="product-grid">
+    {% for product in products %}
+      <article class="product-card">
+        <strong>{{ product.name }}</strong>
+        <p>{{ product.summary }}</p>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="cta-band__inner">
+    <div>
+      <span class="section-kicker">Custom platforms</span>
+      <h2>Need something that doesn't exist yet?</h2>
+      <p>Our software team builds custom platforms, APIs, and integrations for organisations whose requirements go beyond off-the-shelf products.</p>
+    </div>
+    <a class="button button-solid" href="{% url 'website-contact' %}">Discuss a platform</a>
+  </div>
+</section>
+{% endblock %}

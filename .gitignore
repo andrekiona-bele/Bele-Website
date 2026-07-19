@@ -1,0 +1,52 @@
+.claude/
+
+# Root OS/editor noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Python / Django
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Environment and local runtime
+.env
+.env.*
+!.env-example
+!.env.sample
+!.env.template
+tmp/
+temp/
+*.log
+
+# Backend
+bele-server/.venv/
+bele-server/venv/
+bele-server/env/
+bele-server/node_modules/
+bele-server/src/.env
+bele-server/src/.env.*
+bele-server/src/db.sqlite3
+bele-server/src/db.sqlite3-journal
+bele-server/src/media/
+bele-server/src/staticfiles/
+
+# Frontend
+bele-frontend/.git/
+bele-frontend/.git.local-backup/
+bele-frontend/node_modules/
+bele-frontend/.next/
+bele-frontend/dist/
+bele-frontend/coverage/
+bele-frontend/.env.local
+bele-frontend/.env.development.local
+bele-frontend/.env.test.local
+bele-frontend/.env.production.local
+bele-frontend/tsconfig.tsbuildinfo

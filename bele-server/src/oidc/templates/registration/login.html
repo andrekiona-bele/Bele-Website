@@ -1,0 +1,34 @@
+{% extends "oidc_provider/base.html" %}
+
+{% block title %}Sign In | Bele Technologies{% endblock %}
+
+{% block auth_back %}
+  <a class="text-link" href="/">Return to website</a>
+{% endblock %}
+
+{% block content %}
+  <span class="section-kicker">Account</span>
+  <h2>Sign in</h2>
+  <p class="auth-copy">Use your Bele account to continue into the portal environment assigned to your role.</p>
+  <form method="post" class="auth-form">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    <label>
+      <span>Username or email</span>
+      <input type="text" name="{{ form.username.name }}" id="{{ form.username.id_for_label }}" autocomplete="username" required autofocus>
+    </label>
+    <label>
+      <span>Password</span>
+      <div class="auth-field" data-password-field>
+        <input type="password" name="{{ form.password.name }}" id="{{ form.password.id_for_label }}" autocomplete="current-password" required>
+        <button class="auth-field__toggle" type="button" data-password-toggle aria-controls="{{ form.password.id_for_label }}" aria-label="Show password">Show</button>
+      </div>
+    </label>
+    <input type="hidden" name="next" value="{{ next }}">
+    <button type="submit" class="button button-solid">Sign in</button>
+  </form>
+  <div class="auth-actions">
+    <a class="text-link" href="{% url 'password_reset' %}">Forgot your password?</a>
+  </div>
+  {% include "partials/auth_note.html" %}
+{% endblock %}

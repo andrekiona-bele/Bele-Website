@@ -1,0 +1,46 @@
+<footer class="site-footer">
+  <div class="site-footer__grid">
+    <div class="site-footer__intro">
+      {% include "website/partials/logo.html" %}
+      <p class="footer-copy">Bele Technologies delivers hardware, software, cloud, AI, smart infrastructure, and managed support through one accountable delivery partner.</p>
+      <p class="footer-meta">hello@beletechno.com<br>Gaborone, Botswana</p>
+    </div>
+    {% if footer_show_explore %}
+      <div>
+        <h3>Explore</h3>
+        <a href="{% url 'website-services' %}">Services</a>
+        <a href="{% url 'website-sectors' %}">Sectors</a>
+        <a href="{% url 'website-products' %}">Products</a>
+        <a href="{% url 'website-pricing' %}">Pricing</a>
+      </div>
+    {% endif %}
+    {% if footer_show_company %}
+      <div>
+        <h3>Company</h3>
+        <a href="{% url 'website-about' %}">About Bele</a>
+        <a href="{% url 'website-about' %}#partners">Partners</a>
+        <a href="/coming-soon/">Careers</a>
+      </div>
+    {% endif %}
+    {% if footer_show_support %}
+      <div>
+        <h3>Support</h3>
+        <a href="{% url 'website-contact' %}">Contact</a>
+        <a href="{% url 'login' %}">Account access</a>
+        <a href="mailto:hello@beletechno.com">Email support</a>
+      </div>
+    {% endif %}
+    {% if footer_show_legal %}
+      <div>
+        <h3>Legal</h3>
+        <a href="/privacy-policy/">Privacy policy</a>
+        <a href="/terms-and-conditions/">Terms and conditions</a>
+        <a href="/cookie-policy/">Cookie policy</a>
+      </div>
+    {% endif %}
+  </div>
+  <div class="site-footer__bottom">
+    <span>&copy; {% now "Y" %} Bele Technologies. All rights reserved.</span>
+    <span>Problems solved simply.</span>
+  </div>
+</footer>
