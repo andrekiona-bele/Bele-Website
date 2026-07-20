@@ -55,7 +55,6 @@
     </nav>
 
     <div class="site-header__actions">
-      <a class="button button-ghost" href="{% url 'login' %}">Account access</a>
       <a class="button button-solid" href="{% url 'website-contact' %}">Get in touch</a>
       <button
         class="nav-toggle"
@@ -87,7 +86,6 @@
         <a href="{{ item.href }}">{{ item.label }}</a>
       {% endif %}
     {% endfor %}
-    <a class="button button-ghost" href="{% url 'login' %}">Account access</a>
     <a class="button button-solid" href="{% url 'website-contact' %}">Get in touch</a>
   </div>
 </header>
