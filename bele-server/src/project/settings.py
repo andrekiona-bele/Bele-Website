@@ -144,7 +144,7 @@ CELERY_TIMEZONE = "UTC"
 DJANGO_VITE = {
     "default": {
         "dev_mode": DEBUG,
-        "manifest_path": REPO_DIR / "manifest.json",
+        "manifest_path": BASE_DIR / "static" / "build" / "manifest.json",
     }
 }
 

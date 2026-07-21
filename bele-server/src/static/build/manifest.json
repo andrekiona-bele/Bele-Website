@@ -1,6 +1,6 @@
 {
   "src/static/css/website.css": {
-    "file": "assets/website-DSOoT3sa.css",
+    "file": "assets/website-bwxu185k.css",
     "src": "src/static/css/website.css",
     "isEntry": true,
     "name": "website",
@@ -9,7 +9,7 @@
     ]
   },
   "src/static/js/theme_toggle.js": {
-    "file": "assets/theme_toggle-CrkbbkIv.js",
+    "file": "assets/theme_toggle-ls-odfV9.js",
     "name": "theme_toggle",
     "src": "src/static/js/theme_toggle.js",
     "isEntry": true
