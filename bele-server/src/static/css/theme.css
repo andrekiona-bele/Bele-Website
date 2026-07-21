@@ -38,7 +38,32 @@ html[data-theme="light"] {
     rgba(15, 147, 71, 0.1)
   );
   color-scheme: light;
+
+  /* Re-point every base token website.css's components already read
+     (var(--text), var(--text-muted), var(--line), ...) so components
+     re-theme automatically instead of needing a hand-maintained
+     selector list here that drifts out of sync as pages get added. */
+  --bg: var(--theme-bg);
+  --panel: var(--theme-surface);
+  --panel-strong: var(--theme-surface-strong);
+  --surface: var(--theme-surface);
+  --surface-soft: var(--theme-surface-soft);
+  --text: var(--theme-text);
+  --text-muted: var(--theme-text-soft);
+  --ink: var(--theme-text);
+  --line: var(--theme-border);
+  --line-strong: rgba(10, 37, 24, 0.24);
+  --accent: var(--theme-accent);
+  --accent-strong: var(--theme-accent-strong);
+  --shadow: var(--theme-shadow);
 }
+
+/* Logo: the header/footer surface flips from near-black to near-white
+   between themes, so the wordmark asset has to flip with it — a single
+   fixed-color logo goes invisible against one of the two surfaces. */
+.brand-lockup__img--light { display: none; }
+html[data-theme="light"] .brand-lockup__img--dark { display: none; }
+html[data-theme="light"] .brand-lockup__img--light { display: block; }
 
 html,
 body {
@@ -170,7 +195,7 @@ body .home-cta__panel,
 body .home-cta__action-card,
 body .cookie-banner,
 body .flash,
-body .partner-band__media img,
+body .partner-marquee,
 body .about-media img {
   border-color: var(--theme-border);
   box-shadow: var(--theme-shadow);
@@ -314,6 +339,12 @@ body .theme-switch:hover {
   border-color: rgba(15, 147, 71, 0.44);
 }
 
+/* Keep clear of the fixed cookie banner while it's showing (first
+   visit only — it self-hides via .is-hidden on Accept). */
+body:has(.cookie-banner:not(.is-hidden)) .theme-switch {
+  bottom: 3.75rem;
+}
+
 body .theme-switch__label {
   font-size: 0.72rem;
   font-weight: 800;
@@ -341,6 +372,123 @@ body .theme-switch__value {
   }
 
   body .theme-switch__label {
+    display: none;
+  }
+
+  body:has(.cookie-banner:not(.is-hidden)) .theme-switch {
+    bottom: 4.75rem;
+  }
+}
+
+/* Theme-safe component finishes. Keep layout and alignment in website.css;
+   this layer only supplies predictable surfaces and readable text in both
+   modes, including on top of the landing video. */
+html[data-theme] body .site-header__inner,
+html[data-theme] body .site-header.is-scrolled .site-header__inner,
+html[data-theme] body .nav-dropdown,
+html[data-theme] body .mobile-nav,
+html[data-theme] body .metrics-band > div,
+html[data-theme] body .service-card,
+html[data-theme] body .process-grid article,
+html[data-theme] body .sector-card,
+html[data-theme] body .product-card,
+html[data-theme] body .pricing-card,
+html[data-theme] body .contact-info-card,
+html[data-theme] body .form-card,
+html[data-theme] body .cookie-banner,
+html[data-theme] body .flash,
+html[data-theme] body .home-cta__panel,
+html[data-theme] body .home-cta__action-card {
+  background-color: var(--theme-surface);
+  color: var(--theme-text);
+}
+
+html[data-theme] body .page-hero,
+html[data-theme] body .cta-band__inner,
+html[data-theme] body .home-cta__inner {
+  background-color: var(--theme-surface-strong);
+  color: var(--theme-text);
+}
+
+html[data-theme="light"] body .hero-cinematic__overlay {
+  background:
+    linear-gradient(180deg, rgba(247, 251, 248, 0.9) 0%, rgba(242, 248, 244, 0.78) 48%, rgba(235, 245, 238, 0.92) 100%),
+    radial-gradient(circle at 72% 42%, rgba(15, 147, 71, 0.12), transparent 28%);
+}
+
+html[data-theme="dark"] body .hero-cinematic__overlay {
+  background:
+    linear-gradient(180deg, rgba(6, 12, 11, 0.78) 0%, rgba(6, 12, 11, 0.52) 42%, rgba(6, 12, 11, 0.86) 100%),
+    radial-gradient(circle at 72% 42%, rgba(228, 129, 47, 0.18), transparent 26%),
+    radial-gradient(circle at 42% 72%, rgba(15, 147, 71, 0.16), transparent 28%);
+}
+
+html[data-theme] body .hero-cinematic__copy,
+html[data-theme] body .hero-cinematic__side,
+html[data-theme] body .home-cta__copy,
+html[data-theme] body .home-cta__panel,
+html[data-theme] body .home-cta__action-card,
+html[data-theme] body .page-hero__inner,
+html[data-theme] body .section-copy,
+html[data-theme] body .manifesto-strip__copy,
+html[data-theme] body .manifesto-strip__text {
+  color: var(--theme-text);
+}
+
+html[data-theme] body .hero-cinematic__copy h1,
+html[data-theme] body .hero-cinematic__copy h1 > span,
+html[data-theme] body .page-hero h1,
+html[data-theme] body .home-cta h2,
+html[data-theme] body .section-copy h2,
+html[data-theme] body .manifesto-strip__copy h2 {
+  color: var(--theme-text);
+}
+
+html[data-theme] body .hero-cinematic__copy .hero-accent {
+  background: none;
+  color: var(--theme-accent-strong);
+  -webkit-text-fill-color: currentColor;
+}
+
+html[data-theme] body .form-card--light {
+  background: var(--theme-surface-strong);
+  color: var(--theme-text);
+}
+
+html[data-theme] body .form-card--dark {
+  background: var(--theme-surface);
+  color: var(--theme-text);
+}
+
+html[data-theme] body .form-card input,
+html[data-theme] body .form-card textarea,
+html[data-theme] body .form-card select {
+  background: var(--theme-surface-strong);
+  border-color: var(--theme-border);
+  color: var(--theme-text);
+}
+
+html[data-theme] body .form-card input::placeholder,
+html[data-theme] body .form-card textarea::placeholder {
+  color: var(--theme-text-soft);
+  opacity: 1;
+}
+
+html[data-theme="light"] body .hero-cinematic__copy h1,
+html[data-theme="light"] body .hero-cinematic__copy h1 > span,
+html[data-theme="light"] body .hero-cinematic__lede {
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.72);
+}
+
+@media (max-width: 1024px) {
+  body .theme-switch__label {
+    display: none;
+  }
+}
+
+@media (max-width: 520px), (max-height: 520px) and (orientation: landscape) {
+  body:has(.cookie-banner:not(.is-hidden)) .theme-switch,
+  body:has(.mobile-nav.is-open) .theme-switch {
     display: none;
   }
 }

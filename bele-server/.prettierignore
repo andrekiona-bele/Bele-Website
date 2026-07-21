@@ -1,0 +1,5 @@
+# Django templates use {% %} / {{ }} tags that Prettier's HTML printer
+# doesn't understand — it reflows long lines and splits tags across
+# lines, which silently breaks Django's template parser (tags can't
+# span a newline between their opening and closing delimiters).
+src/**/templates/**/*.html

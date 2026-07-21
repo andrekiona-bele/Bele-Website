@@ -1,9 +1,8 @@
 {% extends "website/base.html" %}
 {% load static %}
-
 {% block title %}Bele Technologies | Technology. Transformed. Simply.{% endblock %}
-
-{% block content %}<section class="hero-cinematic">
+{% block content %}
+<section class="hero-cinematic">
   <div class="hero-cinematic__media">
     <video
       class="hero-cinematic__video"
@@ -29,8 +28,10 @@
         <span>Simply.</span>
       </h1>
       <p class="hero-cinematic__lede">
-        The only technology partner in Botswana that handles hardware, software,
-        cloud, and immersive AR/VR under one roof.
+        Botswana's premier integrated technology partner delivering world class
+        hardware, software, cloud solutions, business systems, and strategic
+        technology services that empower organizations to innovate, grow, and
+        lead.
       </p>
       <div class="hero-actions">
         <a class="button button-solid" href="{% url 'website-services' %}"
@@ -96,6 +97,41 @@
     {% for paragraph in about_copy %}
     <p>{{ paragraph }}</p>
     {% endfor %}
+  </div>
+</section>
+
+<section id="partners" class="partner-band about-page__partners">
+  <div class="partner-band__copy">
+    <span class="section-kicker">Partners program</span>
+    <h2>
+      Grow with Bele through delivery partnerships, product collaboration, and
+      regional market expansion.
+    </h2>
+    <p>
+      We are building a network of organisations that can resell, integrate,
+      co-deliver, or expand Bele solutions into new markets and sectors.
+    </p>
+    <a class="button button-ghost" href="{% url 'website-contact' %}"
+      >Become a partner</a
+    >
+  </div>
+  <div class="partner-band__media">
+    <div class="partner-marquee">
+      <div class="partner-marquee__track">
+        <span class="partner-marquee__item">
+          <img
+            src="{% static 'img/website/Reseller Signature Latest-01.png' %}"
+            alt="Bele Technologies partner accreditations: Microsoft Partner, Adobe Registered Reseller, Dell Technologies Authorized Partner, Cisco Partner, Eagle Eye"
+          />
+        </span>
+        <span class="partner-marquee__item" aria-hidden="true">
+          <img
+            src="{% static 'img/website/Reseller Signature Latest-01.png' %}"
+            alt=""
+          />
+        </span>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -176,7 +212,10 @@
   </div>
 </section>
 
-<section id="pricing" class="cta-band cta-band--split home-cta home-cta--pricing">
+<section
+  id="pricing"
+  class="cta-band cta-band--split home-cta home-cta--pricing"
+>
   <div class="cta-band__inner home-cta__inner">
     <div class="home-cta__copy">
       <span class="section-kicker">Pricing</span>
@@ -207,7 +246,10 @@
   </div>
 </section>
 
-<section id="contact" class="cta-band cta-band--final home-cta home-cta--contact">
+<section
+  id="contact"
+  class="cta-band cta-band--final home-cta home-cta--contact"
+>
   <div class="cta-band__inner home-cta__inner">
     <div class="home-cta__copy">
       <span class="section-kicker">Contact</span>
@@ -224,7 +266,10 @@
     <div class="home-cta__contact-grid">
       <aside class="home-cta__panel home-cta__panel--contact">
         <span class="home-cta__label">Best starting points</span>
-        <strong>New builds, upgrades, managed support, and transformation roadmaps.</strong>
+        <strong
+          >New builds, upgrades, managed support, and transformation
+          roadmaps.</strong
+        >
         <ul class="home-cta__list">
           <li>Website redesigns and launches</li>
           <li>Cloud, hosting, and infrastructure planning</li>
@@ -254,4 +299,3 @@
   </div>
 </section>
 {% endblock %}
-

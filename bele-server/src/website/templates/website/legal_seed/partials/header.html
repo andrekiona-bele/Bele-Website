@@ -1,0 +1,91 @@
+<header class="site-header" data-site-header>
+  <div class="site-header__inner">
+    <div class="site-header__brand">
+      {% include "website/partials/logo.html" %}
+    </div>
+
+    <nav class="site-nav" aria-label="Primary">
+      {% for item in primary_nav %}
+        {% if item.children %}
+          <div
+            class="site-nav__item has-dropdown{% for child in item.children %}{% if child.key == active_nav %} is-active{% endif %}{% endfor %}"
+          >
+            <a href="{{ item.href }}" class="site-nav__trigger">
+              {{ item.label }}
+              <svg
+                class="site-nav__chevron"
+                width="10"
+                height="6"
+                viewBox="0 0 10 6"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M1 1L5 5L9 1"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </a>
+            <div class="nav-dropdown">
+              {% for child in item.children %}
+                <a
+                  href="{{ child.href }}"
+                  class="nav-dropdown__link{% if child.key == active_nav %} is-active{% endif %}"
+                >
+                  <strong>{{ child.label }}</strong>
+                  <span>{{ child.description }}</span>
+                </a>
+              {% endfor %}
+            </div>
+          </div>
+        {% else %}
+          <a
+            href="{{ item.href }}"
+            {% if item.key == active_nav %}
+              class="is-active"
+            {% endif %}
+          >
+            {{ item.label }}
+          </a>
+        {% endif %}
+      {% endfor %}
+    </nav>
+
+    <div class="site-header__actions">
+      <a class="button button-solid" href="{% url 'website-contact' %}">Get in touch</a>
+      <button
+        class="nav-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+        data-nav-toggle
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </div>
+
+  <div
+    id="mobile-nav"
+    class="mobile-nav"
+    aria-label="Primary mobile"
+    data-mobile-nav
+  >
+    {% for item in primary_nav %}
+      {% if item.children %}
+        <span class="mobile-nav__group-label">{{ item.label }}</span>
+        {% for child in item.children %}
+          <a class="mobile-nav__sublink" href="{{ child.href }}">{{ child.label }}</a>
+        {% endfor %}
+      {% else %}
+        <a href="{{ item.href }}">{{ item.label }}</a>
+      {% endif %}
+    {% endfor %}
+    <a class="button button-solid" href="{% url 'website-contact' %}">Get in touch</a>
+  </div>
+</header>

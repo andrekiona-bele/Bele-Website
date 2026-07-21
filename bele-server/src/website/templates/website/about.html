@@ -1,9 +1,5 @@
-{% extends "website/base.html" %}
-{% load static %}
-
-{% block title %}About | Bele Technologies{% endblock %}
-
-{% block content %}
+{% extends "website/base.html" %} {% load static %} {% block title %}About |
+Bele Technologies{% endblock %} {% block content %}
 {% include "website/partials/page_hero.html" with kicker="About Bele" title="Long-term partnerships built on trust, excellence, and measurable results." hero_class="page-hero--centered" %}
 
 <section class="manifesto-strip manifesto-strip--page about-page__mission">
@@ -13,36 +9,33 @@
   </div>
   <div class="manifesto-strip__text">
     {% for paragraph in about_copy %}
-      <p>{{ paragraph }}</p>
+    <p>{{ paragraph }}</p>
     {% endfor %}
   </div>
 </section>
 
 <section class="section-grid about-band about-band--proposal about-page__why">
   <div class="about-media about-media--tall">
-    <img src="{% static 'img/website/photo-everyday-tech.jpg' %}" alt="People using everyday technology together">
+    <img
+      src="{% static 'img/website/photo-everyday-tech.jpg' %}"
+      alt="People using everyday technology together"
+    />
   </div>
   <div class="section-copy">
     <span class="section-kicker">Why Bele</span>
-    <h2>Every solution is guided by quality, reliability, and continuous innovation.</h2>
-    <p>As Bele expands across Botswana, Southern Africa, and beyond, the aim is to compete on a global standard while creating lasting impact at home.</p>
+    <h2>
+      Every solution is guided by quality, reliability, and continuous
+      innovation.
+    </h2>
+    <p>
+      As Bele expands across Botswana, Southern Africa, and beyond, the aim is
+      to compete on a global standard while creating lasting impact at home.
+    </p>
     <ul class="trust-list">
       {% for point in trust_points %}
-        <li>{{ point }}</li>
+      <li>{{ point }}</li>
       {% endfor %}
     </ul>
-  </div>
-</section>
-
-<section id="partners" class="partner-band about-page__partners">
-  <div class="partner-band__copy">
-    <span class="section-kicker">Partners program</span>
-    <h2>Grow with Bele through delivery partnerships, product collaboration, and regional market expansion.</h2>
-    <p>We are building a network of organisations that can resell, integrate, co-deliver, or expand Bele solutions into new markets and sectors.</p>
-    <a class="button button-ghost" href="{% url 'website-contact' %}">Become a partner</a>
-  </div>
-  <div class="partner-band__media">
-    <img src="{% static 'img/website/partners-strip.png' %}" alt="Illustrative partner strip">
   </div>
 </section>
 
@@ -63,7 +56,10 @@
     </div>
     <aside class="home-cta__panel home-cta__panel--careers">
       <span class="home-cta__label">What we value</span>
-      <strong>Practical builders who care about quality, ownership, and real outcomes.</strong>
+      <strong
+        >Practical builders who care about quality, ownership, and real
+        outcomes.</strong
+      >
       <p>
         Bele is growing around disciplined execution, strong technical thinking,
         and long-term client impact across Botswana and the region.

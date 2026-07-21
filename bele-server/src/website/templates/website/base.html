@@ -7,6 +7,8 @@
   <title>{% block title %}Bele Technologies{% endblock %}</title>
   <meta name="description" content="Botswana's premier integrated technology partner for cloud, software, infrastructure, AI, immersive systems, and managed support.">
   <meta name="color-scheme" content="dark light">
+  <link rel="icon" type="image/png" href="{% static 'img/website/bele-icon.png' %}">
+  <link rel="apple-touch-icon" href="{% static 'img/website/bele-icon.png' %}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -57,5 +59,6 @@
   {% include "cookie_consent/cookiegroup_list.html" %}
   <script src="{% static 'js/website_nav.js' %}"></script>
   <script src="{% static 'js/theme_toggle.js' %}"></script>
+  <script src="{% static 'js/animations.js' %}"></script>
 </body>
 </html>
