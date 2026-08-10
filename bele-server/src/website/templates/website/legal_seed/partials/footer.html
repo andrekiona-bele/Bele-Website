@@ -28,7 +28,7 @@
     <div>
       <h3>Support</h3>
       <a href="{% url 'website-contact' %}">Contact</a>
-      <a href="{% url 'login' %}">Account access</a>
+      <a href="{{ account_access_url }}">Account access</a>
       <a href="mailto:info@beletechno.com">Email support</a>
     </div>
     {% endif %} {% if footer_show_legal %}

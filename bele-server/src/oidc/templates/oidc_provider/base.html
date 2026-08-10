@@ -14,15 +14,33 @@
 <body class="auth-body">
   <div class="auth-shell">
     <aside class="auth-brand-panel">
+      <div class="auth-brand-panel__grid"></div>
       <a class="auth-brand-lockup" href="/">
-        <img src="{% static 'img/website/bele-logo-landscape.png' %}" alt="Bele Technologies">
+        <img src="{% static 'img/website/Bele Landscape Logo White-01.png' %}" alt="Bele Technologies">
       </a>
-      <span class="section-kicker">Secure Access</span>
-      <h1>Operate with one accountable technology partner.</h1>
-      <p>Access Bele platforms, services, and customer workflows through a controlled account experience designed for clarity and trust.</p>
-      {% block auth_back %}{% endblock %}
+      <div class="auth-brand-panel__copy">
+        {% block auth_brand %}
+          <span class="section-kicker">Secure Access</span>
+          <h1>Operate with one accountable technology partner.</h1>
+          <p>Access Bele platforms, services, and customer workflows through a controlled account experience designed for clarity and trust.</p>
+        {% endblock %}
+        <ul class="auth-brand-points">
+          {% block auth_brand_points %}
+            <li>One login for every Bele workspace</li>
+            <li>Role-aware access for clients, partners, and sales teams</li>
+            <li>Verified accounts, protected by design</li>
+          {% endblock %}
+        </ul>
+      </div>
+      {% block auth_back %}
+        <a class="text-link auth-back" href="/">&larr; Return to website</a>
+      {% endblock %}
     </aside>
     <main class="auth-card">
+      <nav class="auth-tabs" aria-label="Account access">
+        <a href="{% url 'login' %}" class="auth-tabs__link{% if request.resolver_match.url_name == 'login' %} is-active{% endif %}">Sign in</a>
+        <a href="{% url 'register' %}" class="auth-tabs__link{% if request.resolver_match.url_name == 'register' %} is-active{% endif %}">Register</a>
+      </nav>
       {% if messages %}
         <div class="flash-stack flash-stack--auth">
           {% for message in messages %}

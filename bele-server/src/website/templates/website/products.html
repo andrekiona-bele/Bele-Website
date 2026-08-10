@@ -6,12 +6,48 @@
 {% include "website/partials/page_hero.html" with kicker="Products" title="Platforms and digital products built for the markets we understand best." lede="Beyond bespoke delivery, Bele operates a set of flagship products that clients can adopt directly or extend for their own operations." %}
 
 <section class="section-grid products-band">
+  {% for product in products %}
+    {% if product.featured %}
+      <article class="product-feature">
+        {% if product.eyebrow %}<span class="section-kicker">{{ product.eyebrow }}</span>{% endif %}
+        <div class="product-feature__layout">
+          <div class="product-feature__body">
+            <strong>{{ product.name }}</strong>
+            {% for paragraph in product.description %}
+              <p>{{ paragraph }}</p>
+            {% endfor %}
+            {% if product.highlight_title %}
+              <div class="product-feature__highlight">
+                <h4>{{ product.highlight_title }}</h4>
+                <p>{{ product.highlight_body }}</p>
+              </div>
+            {% endif %}
+            {% if product.link %}
+              <a class="button button-solid" href="{{ product.link }}" target="_blank" rel="noopener">Visit dulabw.com</a>
+            {% endif %}
+          </div>
+          {% if product.facts %}
+            <aside class="product-feature__facts">
+              {% for fact in product.facts %}
+                <div class="product-feature__fact">
+                  <span>{{ fact.label }}</span>
+                  <strong>{{ fact.value }}</strong>
+                </div>
+              {% endfor %}
+            </aside>
+          {% endif %}
+        </div>
+      </article>
+    {% endif %}
+  {% endfor %}
   <div class="product-grid">
     {% for product in products %}
-      <article class="product-card">
-        <strong>{{ product.name }}</strong>
-        <p>{{ product.summary }}</p>
-      </article>
+      {% if not product.featured %}
+        <article class="product-card">
+          <strong>{{ product.name }}</strong>
+          <p>{{ product.summary }}</p>
+        </article>
+      {% endif %}
     {% endfor %}
   </div>
 </section>

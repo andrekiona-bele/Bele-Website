@@ -7,9 +7,11 @@
   <div class="contact-info-row">
     <div class="contact-info-card">
       <span class="section-kicker">Email</span>
-      <a href="mailto:info@beletechno.com">info@beletechno.com</a>
+      <p><a href="mailto:info@beletechno.com">info@beletechno.com</a></p>
+    </div>
+    <div class="contact-info-card">
       <span class="section-kicker">Mobile Number</span>
-      <a href="mailto:info@beletechno.com">+267 76 960 145</a>
+      <p><a href="tel:+26778951983">+267 78951983</a></p>
     </div>
     <div class="contact-info-card">
       <span class="section-kicker">Location</span>
@@ -20,32 +22,40 @@
       <p>We follow up within one business day.</p>
     </div>
   </div>
-  <div class="contact-grid">
-    <form method="post" id="consultation" class="form-card form-card--light">
-      {% csrf_token %}
-      <input type="hidden" name="form_kind" value="consult" />
-      <h3>Book a consultation</h3>
-      {{ consultation_form.full_name.label_tag }}{{ consultation_form.full_name }}
-      {{ consultation_form.email.label_tag }}{{ consultation_form.email }}
-      {{ consultation_form.organization.label_tag }}{{ consultation_form.organization }}
-      {{ consultation_form.focus_area.label_tag }}{{ consultation_form.focus_area }}
-      {{ consultation_form.brief.label_tag }}{{ consultation_form.brief }}
-      <button class="button button-solid" type="submit">
-        Request consultation
-      </button>
-    </form>
-    <form method="post" class="form-card form-card--dark">
-      {% csrf_token %}
-      <input type="hidden" name="form_kind" value="contact" />
-      <h3>Send an enquiry</h3>
-      {{ contact_form.full_name.label_tag }}{{ contact_form.full_name }}
-      {{ contact_form.email.label_tag }}{{ contact_form.email }}
-      {{ contact_form.company.label_tag }}{{ contact_form.company }}
-      {{ contact_form.message.label_tag }}{{ contact_form.message }}
-      <button class="button button-ghost button-ghost-light" type="submit">
-        Send message
-      </button>
-    </form>
+
+  <div class="contact-form-shell">
+    <nav class="contact-tabs" aria-label="Contact method" data-contact-tabs>
+      <button type="button" class="contact-tabs__link{% if not contact_form.errors %} is-active{% endif %}" data-contact-tab="consultation">Book a consultation</button>
+      <button type="button" class="contact-tabs__link{% if contact_form.errors %} is-active{% endif %}" data-contact-tab="enquiry">Send an enquiry</button>
+    </nav>
+    <div class="contact-form-panels">
+      <form method="post" id="consultation" class="form-card form-card--light contact-form-panel{% if not contact_form.errors %} is-active{% endif %}" data-contact-panel="consultation">
+        {% csrf_token %}
+        <input type="hidden" name="form_kind" value="consult" />
+        <h3>Book a consultation</h3>
+        {{ consultation_form.full_name.label_tag }}{{ consultation_form.full_name }}
+        {{ consultation_form.email.label_tag }}{{ consultation_form.email }}
+        {{ consultation_form.organization.label_tag }}{{ consultation_form.organization }}
+        {{ consultation_form.focus_area.label_tag }}{{ consultation_form.focus_area }}
+        {{ consultation_form.brief.label_tag }}{{ consultation_form.brief }}
+        <button class="button button-solid" type="submit">
+          Request consultation
+        </button>
+      </form>
+
+      <form method="post" class="form-card form-card--dark contact-form-panel{% if contact_form.errors %} is-active{% endif %}" data-contact-panel="enquiry">
+        {% csrf_token %}
+        <input type="hidden" name="form_kind" value="contact" />
+        <h3>Send an enquiry</h3>
+        {{ contact_form.full_name.label_tag }}{{ contact_form.full_name }}
+        {{ contact_form.email.label_tag }}{{ contact_form.email }}
+        {{ contact_form.company.label_tag }}{{ contact_form.company }}
+        {{ contact_form.message.label_tag }}{{ contact_form.message }}
+        <button class="button button-ghost button-ghost-light" type="submit">
+          Send message
+        </button>
+      </form>
+    </div>
   </div>
 </section>
 {% endblock %}

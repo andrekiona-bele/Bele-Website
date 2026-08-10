@@ -42,7 +42,7 @@
 
     REVEAL_SELECTORS.forEach(function (selector) {
       document.querySelectorAll(selector).forEach(function (el) {
-        if (seen.has(el)) {
+        if (seen.has(el) || el.hasAttribute('data-contact-panel')) {
           return;
         }
         seen.add(el);

@@ -1,0 +1,59 @@
+{% extends "oidc_provider/base.html" %}
+
+{% block title %}Register | Bele Partners Program{% endblock %}
+
+{% block auth_brand %}
+  <span class="section-kicker">Partners Program</span>
+  <h1>Join the Bele Partners Program.</h1>
+  <p>Resell, integrate, co-deliver, or expand Bele solutions into new markets — register your organisation to get started.</p>
+{% endblock %}
+
+{% block auth_brand_points %}
+  <li>Partner pricing and delivery support</li>
+  <li>One workspace for your whole organisation</li>
+  <li>Verify once, sign in to every Bele workspace</li>
+{% endblock %}
+
+{% block content %}
+  <span class="section-kicker">Partner account</span>
+  <h2>Create your partner account</h2>
+  <p class="auth-copy">Tell us about your organisation. We'll email you a verification link, then you can sign in.</p>
+  <form method="post" class="auth-form">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    <label>
+      <span>Full name</span>
+      <input type="text" name="{{ form.full_name.name }}" id="{{ form.full_name.id_for_label }}" autocomplete="name" required autofocus value="{{ form.full_name.value|default:'' }}">
+      {{ form.full_name.errors }}
+    </label>
+    <label>
+      <span>Company name</span>
+      <input type="text" name="{{ form.company_name.name }}" id="{{ form.company_name.id_for_label }}" autocomplete="organization" required value="{{ form.company_name.value|default:'' }}">
+      {{ form.company_name.errors }}
+    </label>
+    <label>
+      <span>Work email</span>
+      <input type="email" name="{{ form.email.name }}" id="{{ form.email.id_for_label }}" autocomplete="email" required value="{{ form.email.value|default:'' }}">
+      {{ form.email.errors }}
+    </label>
+    <label>
+      <span>Password</span>
+      <div class="auth-field" data-password-field>
+        <input type="password" name="{{ form.password.name }}" id="{{ form.password.id_for_label }}" autocomplete="new-password" required>
+        <button class="auth-field__toggle" type="button" data-password-toggle aria-controls="{{ form.password.id_for_label }}" aria-label="Show password">Show</button>
+      </div>
+      {{ form.password.errors }}
+    </label>
+    <label>
+      <span>Confirm password</span>
+      <div class="auth-field" data-password-field>
+        <input type="password" name="{{ form.password_confirm.name }}" id="{{ form.password_confirm.id_for_label }}" autocomplete="new-password" required>
+        <button class="auth-field__toggle" type="button" data-password-toggle aria-controls="{{ form.password_confirm.id_for_label }}" aria-label="Show password">Show</button>
+      </div>
+      {{ form.password_confirm.errors }}
+    </label>
+    <button type="submit" class="button button-solid">Create partner account</button>
+  </form>
+  <p class="auth-note">Already registered? <a href="{% url 'login' %}">Sign in instead</a>.</p>
+  {% include "partials/auth_note.html" %}
+{% endblock %}

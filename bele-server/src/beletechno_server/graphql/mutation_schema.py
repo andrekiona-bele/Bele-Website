@@ -1,17 +1,21 @@
-﻿import strawberry
-from django.contrib.auth import password_validation
-from django.core.exceptions import ValidationError
-from django.db import transaction
+import strawberry
 
-from beletechno_server.accounts.models import ClientProfile, User
-from beletechno_server.accounts.throttle import throttle_or_raise
-from beletechno_server.graphql.profile_schema import RegisterClientResult
-from beletechno_server.organizations.models import Organization
-from oidc.emails import send_verification_email
+from beletechno_server.accounts.services.auth_service import register_client
+from beletechno_server.accounts.services.profile_service import (
+    change_password,
+    resend_verification_email,
+    update_notification_preferences,
+    update_profile,
+)
+from beletechno_server.graphql.profile_schema import ProfileActionResult, RegisterClientResult, build_me
 
 
 def _client_ip(request):
     return request.META.get("REMOTE_ADDR", "unknown")
+
+
+def _unauthenticated_result() -> ProfileActionResult:
+    return ProfileActionResult(ok=False, errors=["You need to sign in to do that."], me=None)
 
 
 @strawberry.type
@@ -26,31 +30,68 @@ class Mutation:
         company_name: str,
     ) -> RegisterClientResult:
         request = info.context.request
-        throttle_key = f"register-client:{_client_ip(request)}:{email.lower()}"
-        if not throttle_or_raise(throttle_key):
-            return RegisterClientResult(ok=False, errors=["Too many attempts. Please try again later."])
+        ok, errors = register_client(
+            email=email,
+            password=password,
+            full_name=full_name,
+            company_name=company_name,
+            client_ip=_client_ip(request),
+        )
+        return RegisterClientResult(ok=ok, errors=errors)
 
-        if User.objects.filter(email__iexact=email).exists():
-            return RegisterClientResult(ok=False, errors=["An account with this email already exists."])
+    @strawberry.mutation
+    def update_profile(
+        self,
+        info: strawberry.Info,
+        full_name: str,
+        company_name: str | None = None,
+    ) -> ProfileActionResult:
+        user = info.context.user
+        if user is None:
+            return _unauthenticated_result()
 
-        try:
-            password_validation.validate_password(password)
-        except ValidationError as exc:
-            return RegisterClientResult(ok=False, errors=list(exc.messages))
+        ok, errors = update_profile(user=user, full_name=full_name, company_name=company_name)
+        return ProfileActionResult(ok=ok, errors=errors, me=build_me(user) if ok else None)
 
-        first_name, _, last_name = full_name.partition(" ")
+    @strawberry.mutation
+    def change_password(
+        self,
+        info: strawberry.Info,
+        current_password: str,
+        new_password: str,
+    ) -> ProfileActionResult:
+        user = info.context.user
+        if user is None:
+            return _unauthenticated_result()
 
-        with transaction.atomic():
-            user = User.objects.create_user(
-                username=email,
-                email=email,
-                password=password,
-                first_name=first_name,
-                last_name=last_name,
-                user_type=User.UserType.CLIENT,
-            )
-            organization = Organization.objects.create(name=company_name)
-            ClientProfile.objects.create(user=user, organization=organization)
+        ok, errors = change_password(user=user, current_password=current_password, new_password=new_password)
+        return ProfileActionResult(ok=ok, errors=errors, me=build_me(user) if ok else None)
 
-        send_verification_email(user)
-        return RegisterClientResult(ok=True, errors=[])
+    @strawberry.mutation
+    def resend_verification_email(self, info: strawberry.Info) -> ProfileActionResult:
+        user = info.context.user
+        if user is None:
+            return _unauthenticated_result()
+
+        ok, errors = resend_verification_email(user=user, client_ip=_client_ip(info.context.request))
+        return ProfileActionResult(ok=ok, errors=errors, me=build_me(user) if ok else None)
+
+    @strawberry.mutation
+    def update_notification_preferences(
+        self,
+        info: strawberry.Info,
+        product_updates: bool,
+        account_activity: bool,
+        security_alerts: bool,
+    ) -> ProfileActionResult:
+        user = info.context.user
+        if user is None:
+            return _unauthenticated_result()
+
+        update_notification_preferences(
+            user=user,
+            product_updates=product_updates,
+            account_activity=account_activity,
+            security_alerts=security_alerts,
+        )
+        return ProfileActionResult(ok=True, errors=[], me=build_me(user))

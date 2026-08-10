@@ -1,8 +1,16 @@
-﻿import { Navigate, Outlet } from "react-router-dom";
+﻿import type { ReactNode } from "react";
+import { Navigate, Outlet } from "react-router-dom";
+import { roleFromUserType, type PortalRole } from "../lib/profile-types";
 import { useAppSelector } from "../redux/hooks";
-import type { PortalRole } from "../lib/profile-types";
 
-export function RequireRole({ role }: { role: PortalRole }) {
+export function RequireRole({ role, children }: { role: PortalRole; children?: ReactNode }) {
+  const profile = useAppSelector((state) => state.user.profile);
   const portal = useAppSelector((state) => state.user.portal);
-  return portal === role || portal === "admin" ? <Outlet /> : <Navigate to="/status?state=forbidden" replace />;
+  const activeRole = profile ? roleFromUserType(profile.userType) : portal;
+
+  if (activeRole === role || activeRole === "admin") {
+    return children ? <>{children}</> : <Outlet />;
+  }
+
+  return <Navigate to="/status?state=forbidden" replace />;
 }

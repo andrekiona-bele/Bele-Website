@@ -5,6 +5,7 @@ import { RequireRole } from "../middleware/RequireRole";
 import AboutPage from "../pages/about";
 import AuthCallbackPage from "../pages/auth-callback";
 import ConnectionsPage from "../pages/connections";
+import DashboardPage, { AdminDashboardPage, ClientDashboardPage, PartnerDashboardPage, SalesDashboardPage } from "../pages/dashboard";
 import EventsPage from "../pages/events";
 import HomePage from "../pages/home";
 import HowToPage from "../pages/how-to";
@@ -40,16 +41,17 @@ export const router = createBrowserRouter([
         path: "/app",
         element: <AppLayout />,
         children: [
-          { index: true, element: <ConnectionsPage variant="dashboard" /> },
+          { index: true, element: <DashboardPage /> },
+          { path: "client", element: <RequireRole role="client"><ClientDashboardPage /></RequireRole> },
+          { path: "sales", element: <RequireRole role="sales"><SalesDashboardPage /></RequireRole> },
+          { path: "partner", element: <RequireRole role="partner"><PartnerDashboardPage /></RequireRole> },
+          { path: "admin", element: <RequireRole role="admin"><AdminDashboardPage /></RequireRole> },
           { path: "connections", element: <ConnectionsPage /> },
           { path: "events", element: <EventsPage /> },
           { path: "messages", element: <MessagesPage /> },
           { path: "my-meetups", element: <MyMeetupsPage /> },
           { path: "notifications", element: <NotificationsPage /> },
-          {
-            element: <RequireRole role="client" />,
-            children: [{ path: "payment-subscription", element: <PaymentSubscriptionPage /> }],
-          },
+          { path: "payment-subscription", element: <RequireRole role="client"><PaymentSubscriptionPage /></RequireRole> },
           { path: "profile", element: <ProfilePage /> },
           { path: "profile-edit", element: <ProfileEditPage /> },
           { path: "saved-venues", element: <SavedVenuesPage /> },

@@ -2,10 +2,6 @@
 
 {% block title %}Sign In | Bele Technologies{% endblock %}
 
-{% block auth_back %}
-  <a class="text-link" href="/">Return to website</a>
-{% endblock %}
-
 {% block content %}
   <span class="section-kicker">Account</span>
   <h2>Sign in</h2>
@@ -30,5 +26,6 @@
   <div class="auth-actions">
     <a class="text-link" href="{% url 'password_reset' %}">Forgot your password?</a>
   </div>
+  <p class="auth-note">New partner? <a href="{% url 'register' %}">Create a partner account</a>.</p>
   {% include "partials/auth_note.html" %}
 {% endblock %}

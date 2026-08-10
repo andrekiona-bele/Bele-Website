@@ -9,9 +9,14 @@ round-tripping through an introspection/userinfo HTTP call to ourselves.
 
 import re
 
+from django.contrib.auth import password_validation
+from django.core.exceptions import ValidationError
+from django.db import transaction
 from oauth2_provider.models import AccessToken
 
-from beletechno_server.accounts.models import User
+from beletechno_server.accounts.models import ClientProfile, User
+from beletechno_server.accounts.throttle import throttle_or_raise
+from beletechno_server.organizations.models import Organization
 
 
 def _extract_bearer_token(request) -> str | None:
@@ -30,6 +35,43 @@ def get_user_from_token(request):
         return None
 
     return token.user
+
+
+def register_client(*, email: str, password: str, full_name: str, company_name: str, client_ip: str) -> tuple[bool, list[str]]:
+    """Create a CLIENT user + Organization + ClientProfile and send the
+    verification email. Shared by the GraphQL `registerClient` mutation and
+    the Django-rendered `/register/` page so the two entry points can't
+    drift out of sync on validation, throttling, or account setup."""
+    from oidc.emails import send_verification_email
+
+    throttle_key = f"register-client:{client_ip}:{email.lower()}"
+    if not throttle_or_raise(throttle_key):
+        return False, ["Too many attempts. Please try again later."]
+
+    if User.objects.filter(email__iexact=email).exists():
+        return False, ["An account with this email already exists."]
+
+    try:
+        password_validation.validate_password(password)
+    except ValidationError as exc:
+        return False, list(exc.messages)
+
+    first_name, _, last_name = full_name.partition(" ")
+
+    with transaction.atomic():
+        user = User.objects.create_user(
+            username=email,
+            email=email,
+            password=password,
+            first_name=first_name,
+            last_name=last_name,
+            user_type=User.UserType.CLIENT,
+        )
+        organization = Organization.objects.create(name=company_name)
+        ClientProfile.objects.create(user=user, organization=organization)
+
+    send_verification_email(user)
+    return True, []
 
 
 def is_user_blocked(user) -> bool:

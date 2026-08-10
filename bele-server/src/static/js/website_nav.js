@@ -44,6 +44,25 @@
     });
   }
 
+  const contactTabs = document.querySelector('[data-contact-tabs]');
+  if (contactTabs) {
+    const tabButtons = contactTabs.querySelectorAll('[data-contact-tab]');
+    const panels = document.querySelectorAll('[data-contact-panel]');
+
+    tabButtons.forEach(function (button) {
+      button.addEventListener('click', function () {
+        const target = button.getAttribute('data-contact-tab');
+
+        tabButtons.forEach(function (btn) {
+          btn.classList.toggle('is-active', btn === button);
+        });
+        panels.forEach(function (panel) {
+          panel.classList.toggle('is-active', panel.getAttribute('data-contact-panel') === target);
+        });
+      });
+    });
+  }
+
   function syncHeaderState() {
     if (header) {
       header.classList.toggle('is-scrolled', window.scrollY > 24);

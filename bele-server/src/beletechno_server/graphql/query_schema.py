@@ -1,6 +1,6 @@
 ﻿import strawberry
 
-from beletechno_server.graphql.profile_schema import MeType
+from beletechno_server.graphql.profile_schema import MeType, build_me
 from beletechno_server.services.auth_service import is_user_blocked
 
 
@@ -11,10 +11,4 @@ class Query:
         user = info.context.user
         if user is None or is_user_blocked(user):
             return None
-        return MeType(
-            id=strawberry.ID(str(user.pk)),
-            email=user.email,
-            full_name=user.get_full_name() or user.username,
-            user_type=user.user_type,
-            email_verified=user.email_verified,
-        )
+        return build_me(user)

@@ -145,7 +145,24 @@ INDUSTRIES = [
 PRODUCTS = [
     {
         "name": "DULA",
-        "summary": "A flagship platform for managing customers, operations, and reporting in one coordinated system.",
+        "summary": "Botswana's flagship property marketplace connecting owners, agents, and seekers, with on-demand home services built in.",
+        "link": "https://dulabw.com/",
+        "featured": True,
+        "eyebrow": "Flagship product",
+        "description": [
+            "DULA is Bele Technologies' flagship property marketplace, built to make finding and filling a home simple, safe, and mobile first for everyone from a student searching for a room to an estate agent managing a full portfolio. DULA connects three sides of Botswana's rental market on a single platform: Property Owners, Estate Agents and Seekers. Whether you're listing a flat in Gaborone, renting out rooms in a shared house, or looking for a compatible roommate, DULA brings the entire process, discovery, verification, and virtual tours, in one place.",
+        ],
+        "highlight_title": "Home services, on demand",
+        "highlight_body": "Moving in is only the start. DULA connects Seekers and Property Owners with a network of trusted, on-demand professionals from cleaners, movers, plumbers, and electricians so every home stays livable long after the lease is signed.",
+        "facts": [
+            {"label": "Status", "value": "In development"},
+            {"label": "Target launch", "value": "Q3 2026"},
+            {"label": "Built for", "value": "Owners, agents, seekers"},
+        ],
+    },
+    {
+        "name": "Loyalty Platform",
+        "summary": "A connected rewards and insight engine for retailers and customer-facing brands.",
     },
     {
         "name": "Autonomous Security Platform",
@@ -155,18 +172,6 @@ PRODUCTS = [
         "name": "AI CCTV",
         "summary": "Camera intelligence that detects and alerts on threats in real time instead of leaving teams buried in passive footage.",
     },
-    {
-        "name": "Loyalty Platform",
-        "summary": "A connected rewards and insight engine for retailers and customer-facing brands.",
-    },
-    {
-        "name": "Property Management",
-        "summary": "Digital workflows for tenants, leases, maintenance, and facilities across growing property portfolios.",
-    },
-    {
-        "name": "Digital Address Platform",
-        "summary": "Precise digital location infrastructure for logistics, emergency response, and smarter service delivery.",
-    },
 ]
 
 WEB_PACKAGES = [
@@ -175,7 +180,7 @@ WEB_PACKAGES = [
         "development": "BWP 6,800",
         "hosting_annual": "BWP 2,800/year",
         "hosting_monthly": "BWP 235/month",
-        "timeline": "1-2 weeks",
+        "timeline": "1 to 2 weeks",
         "summary": "Ideal for startups and small businesses establishing their online presence.",
         "features": [
             "Up to 5 professionally designed pages",
@@ -190,7 +195,7 @@ WEB_PACKAGES = [
         "development": "BWP 13,800",
         "hosting_annual": "BWP 4,800/year",
         "hosting_monthly": "BWP 400/month",
-        "timeline": "2-4 weeks",
+        "timeline": "2 to 4 weeks",
         "summary": "For growing businesses that need a stronger digital presence and better lead capture.",
         "features": [
             "Up to 15 pages with custom UI/UX direction",
@@ -205,7 +210,7 @@ WEB_PACKAGES = [
         "development": "BWP 22,800",
         "hosting_annual": "BWP 6,600/year",
         "hosting_monthly": "BWP 550/month",
-        "timeline": "4-6 weeks",
+        "timeline": "4 to 6 weeks",
         "summary": "For established organisations requiring richer workflows, content control, and secure user experiences.",
         "features": [
             "Up to 30 pages and content management system",
@@ -220,7 +225,7 @@ WEB_PACKAGES = [
         "development": "From BWP 40,000",
         "hosting_annual": "From BWP 9,600/year",
         "hosting_monthly": "From BWP 800/month",
-        "timeline": "1-6 months",
+        "timeline": "1 to 6 months",
         "summary": "For corporations, government, finance, education, and institutions requiring custom digital platforms.",
         "features": [
             "Unlimited pages and fully custom design/development",
@@ -236,7 +241,7 @@ ECOMMERCE_PACKAGES = [
     {
         "name": "Starter Store",
         "price": "BWP 10,000-15,000",
-        "timeline": "1-2 weeks",
+        "timeline": "1 to 2 weeks",
         "features": [
             "Up to 50 products",
             "Basic checkout and card payments",
@@ -247,7 +252,7 @@ ECOMMERCE_PACKAGES = [
     {
         "name": "Professional Store",
         "price": "BWP 18,000-45,000",
-        "timeline": "3-6 weeks",
+        "timeline": "3 to 6 weeks",
         "features": [
             "Custom UI/UX and inventory management",
             "Customer accounts, coupons, delivery tracking",
@@ -258,7 +263,7 @@ ECOMMERCE_PACKAGES = [
     {
         "name": "Enterprise Commerce",
         "price": "BWP 60,000-250,000+",
-        "timeline": "2-6 months",
+        "timeline": "2 to 6 months",
         "features": [
             "Marketplace and multi-vendor support",
             "ERP, POS, and custom API integrations",

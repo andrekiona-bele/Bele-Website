@@ -195,10 +195,14 @@ body .home-cta__panel,
 body .home-cta__action-card,
 body .cookie-banner,
 body .flash,
-body .partner-marquee,
 body .about-media img {
   border-color: var(--theme-border);
   box-shadow: var(--theme-shadow);
+}
+
+body .partner-marquee {
+  border-color: var(--theme-border);
+  box-shadow: none;
 }
 
 body .site-header__inner,
