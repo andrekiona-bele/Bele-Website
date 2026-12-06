@@ -1,0 +1,7 @@
+beletechno.com {
+	reverse_proxy 127.0.0.1:8100
+}
+
+www.beletechno.com {
+	redir https://beletechno.com{uri} permanent
+}

@@ -1,0 +1,22 @@
+[Unit]
+Description=Bele Technologies Django marketing website
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=bele-marketing
+Group=bele-marketing
+WorkingDirectory=/opt/bele-website/bele-server/src
+Environment=DJANGO_SETTINGS_MODULE=project.marketing_settings
+ExecStart=/opt/bele-website/bele-server/.venv-marketing/bin/gunicorn --workers 2 --bind 127.0.0.1:8100 --access-logfile - project.wsgi:application
+Restart=on-failure
+StateDirectory=bele-marketing
+StateDirectoryMode=0750
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+
+[Install]
+WantedBy=multi-user.target

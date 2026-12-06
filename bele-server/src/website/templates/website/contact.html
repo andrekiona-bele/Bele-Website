@@ -4,18 +4,18 @@
 {% include "website/partials/page_hero.html" with kicker="Contact" title="Tell us what needs to change and we will show you how we would approach it." lede="Whether you need a website, managed cloud, a custom software platform, immersive AR/VR work, or a broader transformation partner, this is the point where the conversation starts." %}
 
 <section class="contact-band contact-band--full">
-  <div class="contact-info-row">
+  <div class="contact-info-row"{% if not contact_forms_enabled %} id="consultation"{% endif %}>
     <div class="contact-info-card">
       <span class="section-kicker">Email</span>
       <p><a href="mailto:info@beletechno.com">info@beletechno.com</a></p>
     </div>
     <div class="contact-info-card">
       <span class="section-kicker">Mobile Number</span>
-      <p><a href="tel:+26778951983">+267 78951983</a></p>
+      <p><a href="tel:{{ site_phone|cut:' ' }}">{{ site_phone }}</a></p>
     </div>
     <div class="contact-info-card">
       <span class="section-kicker">Location</span>
-      <p>Gaborone, Botswana</p>
+      <p>{{ site_address }}</p>
     </div>
     <div class="contact-info-card">
       <span class="section-kicker">Response time</span>
@@ -23,6 +23,7 @@
     </div>
   </div>
 
+  {% if contact_forms_enabled %}
   <div class="contact-form-shell">
     <nav class="contact-tabs" aria-label="Contact method" data-contact-tabs>
       <button type="button" class="contact-tabs__link{% if not contact_form.errors %} is-active{% endif %}" data-contact-tab="consultation">Book a consultation</button>
@@ -57,5 +58,6 @@
       </form>
     </div>
   </div>
+  {% endif %}
 </section>
 {% endblock %}

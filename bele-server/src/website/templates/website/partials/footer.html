@@ -7,7 +7,7 @@
         infrastructure, and managed support through one accountable delivery
         partner.
       </p>
-      <p class="footer-meta">info@beletechno.com<br />(+267) 78 95 1983<br />Gaborone, Botswana</p>
+      <p class="footer-meta">info@beletechno.com<br />{{ site_phone }}<br />{{ site_address }}</p>
     </div>
     {% if footer_show_explore %}
     <div>
@@ -28,7 +28,7 @@
     <div>
       <h3>Support</h3>
       <a href="{% url 'website-contact' %}">Contact</a>
-      <a href="{{ account_access_url }}">Account access</a>
+      {% if account_access_url %}<a href="{{ account_access_url }}">Account access</a>{% endif %}
       <a href="mailto:info@beletechno.com">Email support</a>
     </div>
     {% endif %} {% if footer_show_legal %}

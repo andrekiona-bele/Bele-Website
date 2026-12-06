@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.contrib import messages
 from django.shortcuts import redirect, render
 
@@ -107,14 +108,15 @@ def about_view(request):
 def contact_view(request):
     contact_form = ContactForm(prefix="contact")
     consultation_form = ConsultationForm(prefix="consult")
+    contact_forms_enabled = getattr(settings, "WEBSITE_CONTACT_FORMS_ENABLED", True)
 
-    if request.method == "POST":
+    if contact_forms_enabled and request.method == "POST":
         form_kind = request.POST.get("form_kind")
         if form_kind == "contact":
             contact_form = ContactForm(request.POST, prefix="contact")
             if contact_form.is_valid():
                 cleaned = contact_form.cleaned_data
-                notify_marketing_enquiry(
+                sent = notify_marketing_enquiry(
                     "Website contact enquiry",
                     [
                         f"Name: {cleaned['full_name']}",
@@ -124,13 +126,16 @@ def contact_view(request):
                         cleaned["message"],
                     ],
                 )
-                messages.success(request, "Your message has been sent. The Bele team will follow up shortly.")
-                return redirect("website-contact")
+                if sent:
+                    messages.success(request, "Your message has been sent. The Bele team will follow up shortly.")
+                    return redirect("website-contact")
+                messages.error(request, "Your message could not be sent. Please use the email link below.")
+                contact_form.add_error(None, "Email delivery is temporarily unavailable.")
         elif form_kind == "consult":
             consultation_form = ConsultationForm(request.POST, prefix="consult")
             if consultation_form.is_valid():
                 cleaned = consultation_form.cleaned_data
-                notify_marketing_enquiry(
+                sent = notify_marketing_enquiry(
                     "Website consultation request",
                     [
                         f"Name: {cleaned['full_name']}",
@@ -141,8 +146,10 @@ def contact_view(request):
                         cleaned["brief"],
                     ],
                 )
-                messages.success(request, "Consultation request received. We will contact you with next steps.")
-                return redirect("website-contact")
+                if sent:
+                    messages.success(request, "Consultation request received. We will contact you with next steps.")
+                    return redirect("website-contact")
+                messages.error(request, "Your request could not be sent. Please use the email link below.")
 
     return render(
         request,
@@ -151,6 +158,7 @@ def contact_view(request):
             "active_nav": "contact",
             "primary_nav": PRIMARY_NAV,
             "consultation_form": consultation_form,
+            "contact_forms_enabled": contact_forms_enabled,
             "contact_form": contact_form,
         },
     )

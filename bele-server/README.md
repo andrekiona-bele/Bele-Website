@@ -1,5 +1,7 @@
 # Bele Platform Local Setup
 
+To run or deploy just the Django marketing website, follow the [marketing website deployment guide](deploy/README.md).
+
 This repo is split into two apps:
 
 - `bele-server` - Django backend, GraphQL API, OIDC auth provider, and the marketing website app.
